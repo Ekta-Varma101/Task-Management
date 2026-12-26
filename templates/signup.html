@@ -1,0 +1,67 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup | TaskMate</title>
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+</head>
+<body>
+
+<div class="signup-container">
+
+    <a href="{% url 'home' %}" class="logo">TaskMate</a>
+
+    <h2>Create Account</h2>
+    <p class="subtitle">Start organizing your tasks today.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {% if myform.errors %}
+            <div class="form-error">
+                This username is already exist
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="form-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <label>Username</label>
+        {{myform.username}}
+        {{myform.username.error}}
+        
+
+        <label>Email</label>
+        {{myform.email}}
+        {{myform.email.error}}
+        
+
+        <label>Password</label>
+        {{myform.password}}
+        {{myform.password.error}}
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p class="login-link">
+        Already have an account?
+        <a href="{% url 'login_user' %}">Login</a>
+    </p>
+
+    <a href="{% url 'home' %}" class="back-link">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

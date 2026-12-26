@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMate | Student Task Management</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="{% url 'home' %}" class="logo">
+            Task<span>Mate</span>
+        </a>
+
+        <nav>
+            <a href="{% url 'home' %}" class="active">Home</a>
+            <a href="#features">Features</a>
+            <a href="{% url 'login_user' %}">Login</a>
+            <a href="{% url 'signup' %}" class="nav-btn">Get Started</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tagline">YOUR STUDY, YOUR PLAN</span>
+
+            <h1>
+                Organize Your Tasks.
+                <span>Achieve Your Goals.</span>
+            </h1>
+
+            <p>
+                Manage your assignments, track deadlines and
+                stay organized throughout your academic journey.
+                Everything you need to plan your study in one place.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'signup' %}" class="primary-btn">
+                    Get Started →
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span>✓</span> Stay organized
+                <span>✓</span> Never miss a deadline
+            </div>
+        </div>
+
+        <!-- Task Preview -->
+        <div class="preview-area">
+            <div class="preview-card">
+                <div class="preview-top">
+                    <div>
+                        <small>YOUR WORKSPACE</small>
+                        <h2>Study Planner</h2>
+                    </div>
+                    <div class="preview-icon">✦</div>
+                </div>
+
+                <p class="preview-subtitle">Keep your day on track.</p>
+
+                <div class="task-item">
+                    <span class="task-check">✓</span>
+                    <div class="task-info">
+                        <strong>Django Project</strong>
+                        <small>Due tomorrow</small>
+                    </div>
+                    <span class="priority high">High</span>
+                </div>
+
+                <div class="task-item">
+                    <span class="empty-check"></span>
+                    <div class="task-info">
+                        <strong>DSA</strong>
+                        <small>Due in 3 days</small>
+                    </div>
+                    <span class="priority medium">Medium</span>
+                </div>
+
+                <div class="task-item">
+                    <span class="empty-check"></span>
+                    <div class="task-info">
+                        <strong>Advanced Java Programming</strong>
+                        <small>Due next week</small>
+                    </div>
+                    <span class="priority low">Low</span>
+                </div>
+
+                <div class="preview-bottom">
+                    <span>Small steps, big progress.</span>
+                    <span>✦</span>
+                </div>
+            </div>
+
+            <div class="floating-note">
+                <span class="note-icon">♡</span>
+                <div>
+                    <strong>Stay on track</strong>
+                    <small>One task at a time</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span>MADE FOR STUDENTS</span>
+            <h2>A simpler way to stay organized.</h2>
+            <p>Plan your work, manage your time and focus on your goals.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon peach">✓</div>
+                <h3>Task Management</h3>
+                <p>Add, update and complete your academic tasks in one place.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon pink">◷</div>
+                <h3>Deadline Tracking</h3>
+                <p>Keep track of upcoming due dates and pending assignments.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon wine">↗</div>
+                <h3>Track Your Progress</h3>
+                <p>See your completed work and stay motivated to keep going.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <h2>Ready to organize your study?</h2>
+        <p>Build better study habits, one task at a time.</p>
+        <a href="{% url 'signup' %}" class="cta-btn">Create Your Account →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="{% url 'home' %}" class="logo">
+            Task<span>Mate</span>
+        </a>
+        <p>Your study, your plan, your progress.</p>
+        <small>© 2026 TaskMate. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>

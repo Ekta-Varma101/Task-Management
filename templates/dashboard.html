@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% block 'content' %}
+{% load static %}
+
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">Task<span>Mate</span></h2>
+
+        <a class="active" href="{% url 'dashboard' %}">▦ Dashboard</a>
+        <a href="{% url 'alltask' %}">☷ All Tasks</a>
+        <a href="{% url 'remaindars' %}">♧ Reminders</a>
+        <a href="{% url 'overdued' %}">⚠ Overdue Tasks</a>
+
+        <div class="sidebar-bottom">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">↪ Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main-content">
+
+        
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <div class="card-icon">▤</div>
+                <p>All Tasks</p>
+                <h2>{{ total_task.count }}</h2>
+                <span>Your total tasks</span>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon completed-icon">✓</div>
+                <p>Completed Tasks</p>
+                <h2>{{ completed_task.count }}</h2>
+                <span>Successfully completed</span>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon pending-icon">◷</div>
+                <p>Pending Tasks</p>
+                <h2>{{ pending_task.count }}</h2>
+                <span>Still in progress</span>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-icon overdue-icon">!</div>
+                <p>Overdue Tasks</p>
+                <h2>{{ overdue.count }}</h2>
+                <span>Past their due date</span>
+            </div>
+
+        </section>
+
+        <!-- Priority Cards -->
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Task Priority</h2>
+                    <p>Review your upcoming workload.</p>
+                </div>
+            </div>
+
+            <div class="priority-grid">
+                <div class="priority-card high-card">
+                    <span class="priority-label">HIGH PRIORITY</span>
+
+                    <h2>{{ high.count }}</h2>
+                    <div class="priority-card">
+                        <h3>High Priority</h3>
+
+                        {% for task in high %}
+                            <div class="task-item">
+                                Title : {{ task.title }}<br>
+                                Due Date : {{task.due_date}}
+                            </div>
+                        {% empty %}
+                            <p>No tasks available</p>
+                        {% endfor %}
+                    </div>
+                    <p>Tasks due soon</p>
+                </div>
+
+                <div class="priority-card medium-card">
+                    <span class="priority-label">MEDIUM PRIORITY</span>
+                    <h2>{{ medium.count }}</h2>
+                    <!-- Low Priority -->
+            <div class="priority-card">
+                <h3>Medium Priority</h3>
+
+                {% for task in medium %}
+                    <div class="task-item">
+                        Title : {{ task.title }}<br>
+                        Due Date : {{task.due_date}}
+                    </div>
+                {% empty %}
+                    <p>No tasks available</p>
+                {% endfor %}
+            </div>
+                                <p>Tasks coming up</p>
+                </div>
+
+                <div class="priority-card low-card">
+                    <span class="priority-label">LOW PRIORITY</span>
+                    <h2>{{low.count}}</h2>
+                    <!-- Low Priority -->
+                    <div class="priority-card">
+                        <h3>Low Priority</h3>
+
+                        {% for task in low %}
+                            <div class="task-item">
+                                Title : {{ task.title }}<br>
+                                Due Date : {{task.due_date}}
+                            </div>
+                        {% empty %}
+                            <p>No tasks available</p>
+                        {% endfor %}
+                    </div>
+                    <p>Tasks coming up</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reminders -->
+         
+
+        <!-- Overdue Tasks -->
+        
+
+        <!-- Calendar -->
+        <section class="section calendar-section" id="calendar">
+            <div class="section-heading">
+                <div>
+                    <h2>Task Calendar</h2>
+                    <p>Select a date to see its tasks.</p>
+                </div>
+            </div>
+
+            <div class="calendar-nav">
+                <a href="?year={{ previous_month.year }}&month={{ previous_month.month }}#calendar">
+    ← Previous
+</a>
+
+                <h3>{{ month_name }} {{ year }}</h3>
+
+                <a href="?year={{ next_month.year }}&month={{ next_month.month }}#calendar">
+    Next →
+</a>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="weekday">Mon</div>
+                <div class="weekday">Tue</div>
+                <div class="weekday">Wed</div>
+                <div class="weekday">Thu</div>
+                <div class="weekday">Fri</div>
+                <div class="weekday">Sat</div>
+                <div class="weekday">Sun</div>
+
+                {% for week in calendar_weeks %}
+                    {% for day in week %}
+                        <a class="calendar-day
+                            {% if day.month != month %}other-month{% endif %}
+                            {% if day == selected_date %}selected-day{% endif %}"
+                           href="?year={{ year }}&month={{ month }}&date={{ day|date:'Y-m-d' }}#calendar">
+
+                            <span>{{ day.day }}</span>
+
+                            {% for task in total_task %}
+                                {% if task.due_date == day %}
+                                    <span class="task-dot"></span>
+                                {% endif %}
+                            {% endfor %}
+                        </a>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+
+            <h3 class="selected-heading">
+                Tasks due on {{ selected_date|date:"d M Y" }}
+            </h3>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for task in selected_tasks %}
+                        <tr>
+                            <td>{{ task.title }}</td>
+                            <td>{{ task.due_date|date:"d M Y" }}</td>
+                            <td>
+                                {% if task.is_completed %}
+                                    <span class="status completed-status">Completed</span>
+                                {% else %}
+                                    <span class="status pending-status">Pending</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="empty-row">
+                                No tasks due on this date.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Project Features -->
+        <section class="section features-section" id="features">
+            <div class="section-heading">
+                <div>
+                    <h2>Explore TaskMate Features</h2>
+                    <p>Try the tools available in this project.</p>
+                </div>
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">☷</div>
+                    <h3>Task Management</h3>
+                    <p>Add, update, delete and manage your tasks.</p>
+                    <a href="{% url 'alltask' %}" class="try-btn">See demo →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Task Due Date creation</h3>
+                    <p>A task's cannot be earlier than its creation date</p>
+                    <a href="{% url 'addtask' %}" class="try-btn">See demo →</a>
+                </div>
+
+    
+                <div class="feature-card">
+                    <div class="feature-icon">♧</div>
+                    <h3>Deadline Reminders</h3>
+                    <p>Get remainders one day defore a task's due date so you can prepare and complete your work on time</p>
+                    <a href="{% url 'remaindars' %}" class="try-btn">See demo →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚠</div>
+                    <h3>Overdue Task Tracking</h3>
+                    <p>Automatically identify pending tasks whose due dates have passed and display them in the Overdue Tasks section.</p>
+                    <a href="{% url 'overdued' %}" class="try-btn">See demo →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">▦</div>
+                    <h3>Interactive Task calendar</h3>
+                    <p>View tasks by date. Select any date on the calendar to see the tasks scheduled for that particular day.</p>
+                    <a href="#calendar" class="try-btn">See demo →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">◈</div>
+                    <h3>Priority Tracking</h3>
+                    <p>Organize tasks into High, Medium and Low priority levels to focus on important work first.</p>
+                    <a href="{% url 'dashboard' %}" class="try-btn">See demo →</a>
+                </div>
+
+            </div>
+        </section>
+
+        
+
+    </main>
+</div>
+
+
+{% endblock %}

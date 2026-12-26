@@ -1,0 +1,270 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FFF5EF;
+    color: #422630;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+}
+
+/* Left section */
+.login-info {
+    background: #572D38;
+    color: white;
+    padding: 40px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #E5A0AE;
+}
+
+.welcome {
+    max-width: 420px;
+    margin: 45px 0;
+}
+
+.small-heading {
+    color: #E5A0AE;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.welcome h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.welcome > p {
+    color: #E7D4D8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.info-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 35px;
+    padding: 18px;
+    border: 1px solid #80535D;
+    border-radius: 10px;
+}
+
+.info-icon {
+    color: #E5A0AE;
+    font-size: 26px;
+}
+
+.info-box strong {
+    font-size: 14px;
+}
+
+.info-box p {
+    color: #E7D4D8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.left-footer {
+    color: #E7D4D8;
+    font-size: 12px;
+}
+
+/* Right section */
+.login-form-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+    background: #FFF5EF;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    padding: 38px;
+    border: 1px solid #F0E2DE;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px #572D380A;
+}
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #FBE8EB;
+    color: #B85C70;
+    border-radius: 10px;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.form-heading h2 {
+    font-size: 28px;
+    color: #422630;
+    margin-bottom: 9px;
+}
+
+.form-heading p {
+    color: #876F76;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #422630;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #E6D5D5;
+    border-radius: 7px;
+    background: #FFFCFA;
+    color: #422630;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #B85C70;
+}
+
+.form-group input::placeholder {
+    color: #A9959A;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: #B85C70;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.login-btn:hover {
+    background: #572D38;
+}
+
+.login-btn span {
+    margin-left: 8px;
+}
+
+.signup-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #876F76;
+    font-size: 13px;
+}
+
+.signup-text a {
+    color: #B85C70;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #876F76;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.message {
+    padding: 10px;
+    margin-bottom: 15px;
+    background: #FBE8EB;
+    color: #572D38;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .login-info {
+        padding: 25px 7%;
+    }
+
+    .welcome {
+        margin: 40px 0 20px;
+    }
+
+    .welcome h1 {
+        font-size: 32px;
+    }
+
+    .left-footer {
+        margin-top: 15px;
+    }
+
+    .login-form-area {
+        padding: 30px 18px;
+    }
+
+    .login-card {
+        padding: 28px 23px;
+    }
+}
+
+.form-error {
+    color: #B42318;
+    background: #FCE7EC;
+    border: 1px solid #E8B8C2;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.form-group ul.errorlist {
+    color: #B42318;
+    font-size: 12px;
+    padding-left: 18px;
+    margin-top: 5px;
+}

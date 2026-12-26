@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+
+{% block 'content' %}
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">Task<span>Mate</span></h2>
+
+        <a class="active" href="{% url 'dashboard' %}">▦ Dashboard</a>
+        <a href="{% url 'alltask' %}">☷ All Tasks</a>
+        <a href="{% url 'remaindars' %}">♧ Reminders</a>
+        <a href="{% url 'overdued' %}">⚠ Overdue Tasks</a>
+
+        <div class="sidebar-bottom">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">↪ Logout</button>
+            </form>
+        </div>
+    </aside>
+
+<div class="all-tasks-page">
+
+    <div class="all-tasks-header">
+        <div>
+            <h1>All Tasks</h1>
+            <p>Manage your tasks and track your progress.</p>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="all-tasks-summary">
+        <span>Total Tasks: {{ data.count }}</span>
+    </div>
+
+    <div class="all-tasks-list">
+
+        {% for task in data %}
+        <div class="all-task-card {% if task.is_completed %}completed-task{% endif %}">
+
+            <form method="POST"
+                  action="{% url 'toggle_task' task.id %}"
+                  class="task-toggle-form">
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="task-check"
+                        aria-label="Toggle task completion">
+                    {% if task.is_completed %}✓{% else %}□{% endif %}
+                </button>
+            </form>
+
+            <div class="all-task-details">
+                <h3>{{ task.title }}</h3>
+
+                <p>
+                    Due:
+                    {% if task.due_date %}
+                        {{ task.due_date|date:"d M Y" }}
+                    {% else %}
+                        Not set
+                    {% endif %}
+                </p>
+            </div>
+
+            {% if task.is_completed %}
+                <span class="task-status completed-label">Completed</span>
+            {% else %}
+                <span class="task-status pending-label">Pending</span>
+                {% if not task.is_completed %}
+                <a href="{% url 'updatetask' task.id %}">
+            Update
+            </a>
+
+            <a href="{% url 'deletetask' task.id %}">
+            Delete
+            </a>
+            {% endif %}
+            {% endif %}
+
+
+
+            
+
+            
+
+        </div>
+
+        {% empty %}
+        <div class="all-tasks-empty">
+            <h3>No Tasks Yet</h3>
+            <p>Create your first task to get started.</p>
+        </div>
+        {% endfor %}
+
+    </div><br><br>
+    <a href="{% url 'addtask' %}" class="save-task-btn">
+    + Add Task
+</a>
+
+</div>
+</div>
+
+{% endblock %}

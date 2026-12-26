@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+
+{% block 'content' %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <h2 class="logo">Task<span>Mate</span></h2>
+
+        <a class="active" href="{% url 'dashboard' %}">▦ Dashboard</a>
+        <a href="{% url 'alltask' %}">☷ All Tasks</a>
+        <a href="{% url 'remaindars' %}">♧ Reminders</a>
+        <a href="{% url 'overdued' %}">⚠ Overdue Tasks</a>
+
+        <div class="sidebar-bottom">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">↪ Logout</button>
+            </form>
+        </div>
+    </aside>
+
+<div class="reminders-page">
+
+    <div class="reminders-header">
+        <div>
+            <h1>All Reminders</h1>
+            <p>Stay prepared and complete your tasks on time.</p>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="reminders-info">
+        <span class="reminder-icon">♧</span>
+        <div>
+            <h3>Tomorrow's Tasks</h3>
+            <p>Tasks scheduled for {{ tomorrow|date:"d M Y" }}</p>
+        </div>
+        <span class="reminder-count">
+            {{ remain_task.count }}
+        </span>
+    </div>
+
+    <div class="reminders-list">
+
+        {% for task in remain_task %}
+            <div class="reminder-card">
+
+                <div class="reminder-task-info">
+                    <h3>{{ task.title }}</h3>
+                    <p>Due date: {{ task.due_date|date:"d M Y" }}</p>
+                </div>
+
+                <span class="reminder-status">Upcoming</span>
+
+            </div>
+
+        {% empty %}
+            <div class="reminders-empty">
+                <h3>No Reminders Yet</h3>
+                <p>You have no pending tasks due tomorrow.</p>
+
+                <a href="{% url 'alltask' %}">
+                    View All Tasks →
+                </a>
+            </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

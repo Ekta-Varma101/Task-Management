@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TaskMate</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+<div class="login-page">
+
+    <div class="login-info">
+        <a href="{% url 'home' %}" class="logo">
+            Task<span>Mate</span>
+        </a>
+
+        <div class="welcome">
+            <span class="small-heading">WELCOME BACK</span>
+            <h1>Your goals are waiting for you.</h1>
+            <p>
+                Log in to organize your tasks, track your deadlines
+                and continue your study journey.
+            </p>
+
+            <div class="info-box">
+                <span class="info-icon">✦</span>
+                <div>
+                    <strong>One task at a time.</strong>
+                    <p>Make every study session count.</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="left-footer">Your study. Your plan. Your progress.</p>
+    </div>
+
+    <div class="login-form-area">
+        <div class="login-card">
+
+            <div class="form-heading">
+                <div class="form-icon">↗</div>
+                <h2>Welcome back!</h2>
+                <p>Enter your details to access your account.</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if myform.errors %}
+                        <div class="form-error">
+                            Please enter a valid username and password.
+                        </div>
+                    {% endif %}
+
+                    {% if error %}
+                        <div class="form-error">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    {{myform.username}}
+                    {{myform.username.error}}
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    {{myform.password}}
+                    {{myform.password.error}}
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Log In <span>→</span>
+                </button>
+            </form>
+
+            <p class="signup-text">
+                Don't have an account?
+                <a href="{% url 'signup' %}">Create account</a>
+            </p>
+
+            <a href="{% url 'home' %}" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
